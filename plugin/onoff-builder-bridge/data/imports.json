@@ -1,5 +1,16 @@
 [
   {
+    "id": "mango-tour",
+    "name": "망고투어 메인",
+    "path": "mango-tour",
+    "entry": "index.html",
+    "enabled": true,
+    "mode": "standalone",
+    "seo_title": "망고투어 | 세부 여행 포털 & 커뮤니티",
+    "seo_description": "세부 여행 정보, 풀빌라, 여행톡, 갤러리, 새소식을 한곳에서 확인하세요.",
+    "created_at": "2026-07-13 02:26:00"
+  },
+  {
     "id": "sample-landing",
     "name": "[샘플] 랜딩 페이지 (비활성)",
     "path": "sample-landing",

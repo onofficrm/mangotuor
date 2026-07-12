@@ -8,27 +8,27 @@ if (!defined('_GNUBOARD_')) {
 }
 
 $site_config = array(
-    'site_name'           => '샘플 사이트',
-    'site_desc'           => '빌더 디자인 적용이 쉬운 그누보드 베이스 템플릿',
-    'company_name'        => '회사명',
+    'site_name'           => '망고투어',
+    'site_desc'           => '세부 여행 포털 & 커뮤니티',
+    'company_name'        => '망고투어',
     'ceo_name'            => '대표자명',
     'business_no'         => '000-00-00000',
     'phone'               => '010-0000-0000',
     'kakao_url'           => '#',
-    'email'               => 'help@example.com',
-    'address'             => '주소를 입력하세요',
-    'primary_color'       => '#2563eb',
-    'secondary_color'     => '#64748b',
+    'email'               => 'help@mangotuor.com',
+    'address'             => 'Cebu, Philippines',
+    'primary_color'       => '#F59E0B',
+    'secondary_color'     => '#172554',
     'logo_path'           => '/img/logo/logo.svg',
     'og_image'            => '/img/common/og-image.jpg',
     /* SEO (components/seo-meta.php) */
-    'seo_title'           => '',
-    'seo_description'     => '',
-    'main_keyword'        => '',
-    'sub_keywords'        => '',
+    'seo_title'           => '망고투어 | 세부 여행 포털 & 커뮤니티',
+    'seo_description'     => '세부 여행 정보, 풀빌라, 여행톡, 갤러리, 새소식을 한곳에서 확인하세요.',
+    'main_keyword'        => '세부여행, 망고투어, 세부풀빌라',
+    'sub_keywords'        => '세부여행톡, 세부갤러리, 세부새소식, 호핑투어',
     'robots'              => 'index,follow',
     'consultation_text'   => '상담문의',
-    'footer_desc'         => '고객의 성장을 돕는 웹사이트 제작 베이스입니다.',
+    'footer_desc'         => '세부 여행의 모든 정보를 망고투어에서 만나보세요.',
     /* 문의 폼 → inquiry 게시판 (proc/inquiry-submit.php) */
     'inquiry_bo_table'        => 'inquiry',
     'inquiry_notify_enabled'  => true,
@@ -109,7 +109,7 @@ $site_config = array(
     'icrm_hub_enabled'          => true,
     'icrm_hub_geo_button'       => true,
     /* onoff-builder-bridge — 루트 / 를 빌더 페이지로 (project_id) */
-    'home_builder_bridge_id'    => '',
+    'home_builder_bridge_id'    => 'mango-tour',
 );
 
 /**

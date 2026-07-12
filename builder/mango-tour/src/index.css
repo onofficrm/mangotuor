@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-mango-400: #FBBF24;
+  --color-mango-500: #F59E0B;
+  --color-mango-600: #D97706;
+  
+  --color-navy-800: #1E3A8A;
+  --color-navy-900: #172554;
+  
+  --color-aqua-400: #22D3EE;
+  --color-aqua-500: #06B6D4;
+  --color-aqua-600: #0891B2;
+
+  --color-bg-base: #FAFAFA;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: #334155;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility bg-mango {
+  background-color: var(--color-mango-500);
+}
+
+@utility text-navy {
+  color: var(--color-navy-900);
+}
+
