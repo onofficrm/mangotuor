@@ -2020,9 +2020,9 @@ html.page-index .is-sub-only {
   font-weight: var(--font-weight-medium);
 }
 
-/* 하단 고정 버튼 */
+/* 하단 고정 버튼 — 카카오톡 상담 */
 html:has(.site-dock) {
-  scroll-padding-bottom: 80px;
+  scroll-padding-bottom: 88px;
 }
 
 .site-dock {
@@ -2056,7 +2056,7 @@ html:has(.site-dock) {
   box-shadow: var(--shadow-soft);
   cursor: pointer;
   pointer-events: auto;
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  transition: transform var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .site-dock__btn:hover {
@@ -2070,6 +2070,32 @@ html:has(.site-dock) {
 .site-dock__btn--kakao {
   background: #fee500;
   color: #3c1e1e;
+}
+
+.site-dock__btn--kakao-float {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 24px rgba(60, 30, 30, 0.18);
+}
+
+.site-dock__btn--kakao-float:hover {
+  box-shadow: 0 12px 28px rgba(60, 30, 30, 0.22);
+}
+
+.site-dock__btn--kakao-float span:not(.sound_only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .site-dock__btn--inquiry {
@@ -2117,7 +2143,33 @@ html:has(.site-dock) {
     gap: var(--space-sm);
   }
 
-  .site-dock {
+  /* 카카오 단독 FAB — 하단 바 대신 우하단 고정 */
+  .site-dock--kakao-only {
+    left: auto;
+    right: max(var(--space-md), env(safe-area-inset-right));
+    bottom: max(var(--space-md), env(safe-area-inset-bottom));
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    border-top: none;
+    box-shadow: none;
+  }
+
+  .site-dock--kakao-only .site-dock__btn--kakao-float {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    box-shadow: 0 8px 24px rgba(60, 30, 30, 0.18);
+  }
+
+  .site-dock:not(.site-dock--kakao-only) {
     left: 0;
     right: 0;
     bottom: 0;
@@ -2132,7 +2184,7 @@ html:has(.site-dock) {
     box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
   }
 
-  .site-dock__btn {
+  .site-dock:not(.site-dock--kakao-only) .site-dock__btn {
     flex: 1;
     flex-direction: column;
     min-width: 0;
@@ -2143,11 +2195,11 @@ html:has(.site-dock) {
     box-shadow: none;
   }
 
-  .site-dock__btn span:not(.sound_only) {
+  .site-dock:not(.site-dock--kakao-only) .site-dock__btn span:not(.sound_only) {
     display: block;
   }
 
-  .site-dock__btn--top span.sound_only {
+  .site-dock:not(.site-dock--kakao-only) .site-dock__btn--top span.sound_only {
     position: static;
     width: auto;
     height: auto;
@@ -2155,12 +2207,16 @@ html:has(.site-dock) {
     font-size: var(--font-size-xs);
   }
 
-  .site-dock__btn--top .fa {
+  .site-dock:not(.site-dock--kakao-only) .site-dock__btn--top .fa {
     display: none;
   }
 
-  html:has(.site-dock) body {
+  html:has(.site-dock:not(.site-dock--kakao-only)) body {
     padding-bottom: 72px;
+  }
+
+  html:has(.site-dock--kakao-only) body {
+    padding-bottom: 0;
   }
 }
 

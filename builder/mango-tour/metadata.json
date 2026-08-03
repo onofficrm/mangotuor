@@ -1,6 +1,6 @@
 {
-  "name": "Mango Tour",
-  "description": "Cebu Travel Portal and Community",
+  "name": "망고투어",
+  "description": "세부 여행 포털 & 커뮤니티",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

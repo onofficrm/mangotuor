@@ -2,6 +2,19 @@ import { Clock, Eye, MessageCircle, ChevronRight, Megaphone, Flame } from 'lucid
 import { BoardControls, Pagination, CommentArea, DetailControls } from './BoardShared';
 import { AIPostSummary } from './AIPostSummary';
 
+const newsImages = [
+  'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2948&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=2874&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1544551763-92ab472cad5d?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2940&auto=format&fit=crop',
+];
+
 const newsPosts = Array.from({ length: 10 }).map((_, i) => ({
   id: 100 - i,
   category: i === 0 ? '공지' : (i === 1 ? '이벤트' : '여행정보'),
@@ -12,7 +25,7 @@ const newsPosts = Array.from({ length: 10 }).map((_, i) => ({
   views: 1200 + i * 15,
   isNotice: i === 0,
   isHot: i === 1,
-  image: `https://images.unsplash.com/photo-${1436491865332 + i}-7a61a109cc05?q=80&w=2948&auto=format&fit=crop`
+  image: newsImages[i],
 }));
 
 export function NewsBoardList() {

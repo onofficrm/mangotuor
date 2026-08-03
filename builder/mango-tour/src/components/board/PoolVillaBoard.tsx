@@ -2,6 +2,18 @@ import { useState } from 'react';
 import { MapPin, Users, Bed, Bath, Waves, Car, MessageCircle, ChevronRight, Info } from 'lucide-react';
 import { BoardControls, Pagination, CommentArea, DetailControls } from './BoardShared';
 
+const villaImages = [
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2950&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=2874&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=2787&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2940&auto=format&fit=crop',
+];
+
 const villas = Array.from({ length: 9 }).map((_, i) => ({
   id: 100 - i,
   title: `망고 마제스틱 오션뷰 풀빌라 ${i + 1}`,
@@ -13,7 +25,7 @@ const villas = Array.from({ length: 9 }).map((_, i) => ({
   distance: '제이파크 10분, 공항 20분',
   priceInfo: '게시글 문의',
   labels: i % 2 === 0 ? ['가족여행 추천', '바다 전망'] : ['골프여행 추천', '단독 수영장'],
-  image: `https://images.unsplash.com/photo-${1512917774080 + i}-9991f1c4c750?q=80&w=2940&auto=format&fit=crop`
+  image: villaImages[i],
 }));
 
 export function PoolVillaBoardList() {

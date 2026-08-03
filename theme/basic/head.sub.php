@@ -50,6 +50,23 @@ if($config['cf_add_meta'])
 ?>
 <title><?php echo $g5_head_title; ?></title>
 <?php
+$g5_favicon_base = defined('G5_URL') ? G5_URL : '';
+if (is_file(G5_PATH.'/img/logo/favicon.svg')) {
+    echo '<link rel="icon" type="image/svg+xml" href="'.$g5_favicon_base.'/img/logo/favicon.svg">'.PHP_EOL;
+}
+if (is_file(G5_PATH.'/img/favicon.ico')) {
+    echo '<link rel="icon" href="'.$g5_favicon_base.'/img/favicon.ico" sizes="any">'.PHP_EOL;
+} elseif (is_file(G5_PATH.'/favicon.ico')) {
+    echo '<link rel="icon" href="'.$g5_favicon_base.'/favicon.ico" sizes="any">'.PHP_EOL;
+}
+if (is_file(G5_PATH.'/img/logo/favicon-32x32.png')) {
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="'.$g5_favicon_base.'/img/logo/favicon-32x32.png">'.PHP_EOL;
+}
+if (is_file(G5_PATH.'/img/logo/apple-touch-icon.png')) {
+    echo '<link rel="apple-touch-icon" href="'.$g5_favicon_base.'/img/logo/apple-touch-icon.png">'.PHP_EOL;
+}
+?>
+<?php
 $shop_css = '';
 if (defined('_SHOP_')) $shop_css = '_shop';
 echo '<link rel="stylesheet" href="'.run_replace('head_css_url', G5_THEME_CSS_URL.'/'.(G5_IS_MOBILE?'mobile':'default').$shop_css.'.css?ver='.G5_CSS_VER, G5_THEME_URL).'">'.PHP_EOL;

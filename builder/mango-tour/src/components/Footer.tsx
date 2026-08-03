@@ -1,21 +1,8 @@
-import { Plane, Instagram, Youtube, Facebook, MapPin, Mail, Phone, ArrowUp, Search, PenSquare } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Plane, Instagram, Youtube, Facebook, Mail, Phone, MessageCircle } from 'lucide-react';
+
+const KAKAO_CONSULT_URL = 'https://open.kakao.com/o/sJ3ksWci';
 
 export default function Footer() {
-  const [showTopBtn, setShowTopBtn] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowTopBtn(window.scrollY > 400);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <>
       <footer className="bg-navy-900 text-slate-300 pt-16 pb-24 md:pb-8 border-t border-white/10">
@@ -98,18 +85,21 @@ export default function Footer() {
         </div>
       </footer>
 
-      {/* Floating Buttons */}
-      <div className={`fixed right-4 bottom-24 md:bottom-8 z-50 flex flex-col gap-2 transition-opacity duration-300 ${showTopBtn ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-        <a href="/bbs/write.php?bo_table=free" className="w-12 h-12 bg-mango-500 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-mango-600 transition-colors" aria-label="글쓰기">
-          <PenSquare size={20} />
-        </a>
-        <button className="w-12 h-12 bg-white text-navy-900 border border-slate-200 rounded-full flex items-center justify-center shadow-lg hover:bg-slate-50 transition-colors" aria-label="검색">
-          <Search size={20} />
-        </button>
-        <button onClick={scrollToTop} className="w-12 h-12 bg-white text-navy-900 border border-slate-200 rounded-full flex items-center justify-center shadow-lg hover:bg-slate-50 transition-colors" aria-label="위로 이동">
-          <ArrowUp size={20} />
-        </button>
-      </div>
+      {/* Kakao consultation floating button */}
+      <a
+        href={KAKAO_CONSULT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed right-4 bottom-24 md:bottom-8 z-50 group flex items-center gap-0 hover:gap-2 pl-0 hover:pl-4 pr-0 rounded-full bg-[#FEE500] text-[#3C1E1E] shadow-lg hover:shadow-xl transition-all duration-300"
+        aria-label="카카오톡 상담"
+      >
+        <span className="max-w-0 overflow-hidden whitespace-nowrap font-bold text-sm opacity-0 group-hover:max-w-[7rem] group-hover:opacity-100 transition-all duration-300">
+          카톡 상담
+        </span>
+        <span className="w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+          <MessageCircle size={26} strokeWidth={2.4} fill="currentColor" className="opacity-90" />
+        </span>
+      </a>
     </>
   );
 }
