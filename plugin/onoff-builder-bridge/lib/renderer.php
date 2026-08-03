@@ -56,6 +56,8 @@ if (!function_exists('onoff_builder_rewrite_asset_paths')) {
             '#\shref=(["\'])\./assets/#i' => ' href=$1' . $base . '/assets/',
             '#\ssrc=(["\'])/favicon#i' => ' src=$1' . $base . '/favicon',
             '#\shref=(["\'])/favicon#i' => ' href=$1' . $base . '/favicon',
+            '#\ssrc=(["\'])/apple-touch-icon#i' => ' src=$1' . $base . '/apple-touch-icon',
+            '#\shref=(["\'])/apple-touch-icon#i' => ' href=$1' . $base . '/apple-touch-icon',
         );
 
         foreach ($patterns as $pattern => $replacement) {

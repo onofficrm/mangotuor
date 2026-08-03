@@ -1,6 +1,21 @@
 import { Eye, MessageCircle, Heart, ChevronRight, ImageIcon } from 'lucide-react';
 import { BoardControls, Pagination, CommentArea, DetailControls } from './BoardShared';
 
+const galleryImages = [
+  'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=2874&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2000&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2948&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=2940&auto=format&fit=crop',
+  null, // intentional empty slot (No Image UI)
+  'https://images.unsplash.com/photo-1544551763-92ab472cad5d?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2940&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2940&auto=format&fit=crop',
+];
+
 const galleryPosts = Array.from({ length: 12 }).map((_, i) => ({
   id: 100 - i,
   title: `세부 여행의 추억 ${i}`,
@@ -9,7 +24,7 @@ const galleryPosts = Array.from({ length: 12 }).map((_, i) => ({
   views: 120 + i * 15,
   comments: i % 5,
   likes: i % 10,
-  image: i % 7 === 0 ? null : `https://images.unsplash.com/photo-${1544551763 + i}-46a013bb70d5?q=80&w=2940&auto=format&fit=crop`
+  image: galleryImages[i],
 }));
 
 export function GalleryBoardList() {
